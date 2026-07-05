@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Jump Clicker - Asset Version</title>
+  <style>
+    :root {
+      --ink: #263238;
+      --line: #40545f;
+      --paper: #fff8e8;
+      --cream: #fff0c9;
+      --mint: #8bd8bd;
+      --mint-dark: #4aa584;
+      --coral: #ff7d77;
+      --coral-dark: #cf5260;
+      --blue: #70b8d7;
+      --gold: #ffd36b;
+      --shadow: rgba(38, 50, 56, .22);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+
+    body {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--ink);
+      font-family: "Courier New", Consolas, monospace;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
+        linear-gradient(135deg, #ffe6a9 0%, #afeaf1 46%, #ffb0a5 100%);
+      background-size: 32px 32px, 32px 32px, cover;
+    }
+
+    .app {
+      width: min(94vw, 590px);
+      min-height: min(94vh, 760px);
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      gap: 16px;
+      padding: clamp(18px, 4vw, 32px);
+      border: 5px solid var(--ink);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 14px 0 var(--shadow), inset 0 0 0 5px rgba(255,255,255,.65);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 72px;
+    }
+
+    .counter, .tag, .bubble, .hint, .reset {
+      border: 4px solid var(--ink);
+      border-radius: 7px;
+    }
+
+    .counter {
+      min-width: 190px;
+      padding: 12px 14px;
+      background: var(--cream);
+      box-shadow: 0 6px 0 var(--line);
+      font-size: clamp(18px, 4vw, 30px);
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .tools { display: flex; align-items: center; gap: 10px; }
+
+    .tag {
+      padding: 9px 10px;
+      background: #fff;
+      box-shadow: 0 5px 0 var(--line);
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .reset {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: var(--mint);
+      color: var(--ink);
+      box-shadow: 0 5px 0 var(--mint-dark);
+      cursor: pointer;
+      font: 900 24px/1 "Courier New", Consolas, monospace;
+    }
+
+    .reset:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--mint-dark); }
+
+    .stage {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: end center;
+      padding: 24px 18px 58px;
+      border: 4px solid var(--ink);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 18% 22%, #fff 0 7px, transparent 8px),
+        radial-gradient(circle at 76% 17%, #fff 0 5px, transparent 6px),
+        linear-gradient(#c8f5f2 0 65%, #82d6ac 65% 100%);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 116px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.34) 12px, transparent 12px) 0 0 / 44px 100%,
+        #66c795;
+      border-top: 4px solid var(--ink);
+    }
+
+    .platform {
+      position: absolute;
+      bottom: 60px;
+      width: min(72%, 350px);
+      height: 36px;
+      border: 4px solid var(--ink);
+      border-radius: 6px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.28) 16px, transparent 16px) 0 0 / 42px 100%,
+        var(--gold);
+      box-shadow: 0 8px 0 #c58c35;
+    }
+
+    .sprite-frame {
+      position: relative;
+      z-index: 2;
+      width: min(68vw, 300px);
+      height: min(58vh, 360px);
+      display: grid;
+      place-items: end center;
+      transform-origin: 50% 100%;
+      filter: drop-shadow(0 12px 0 rgba(38, 50, 56, .18));
+    }
+
+    .sprite-frame.jump { animation: hop .46s cubic-bezier(.2,.86,.18,1.12); }
+
+    .girl-sprite {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      image-rendering: pixelated;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .spark {
+      position: absolute;
+      z-index: 3;
+      width: 16px;
+      height: 16px;
+      border: 3px solid var(--ink);
+      background: #fff6a7;
+      opacity: 0;
+      transform: rotate(45deg) scale(0);
+    }
+
+    .spark.pop { animation: sparkle .55s steps(4, end); }
+
+    .bubble {
+      min-height: 54px;
+      display: grid;
+      place-items: center;
+      padding: 10px 14px;
+      background: #fff;
+      box-shadow: 0 5px 0 var(--line);
+      font-size: clamp(15px, 3vw, 20px);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .hint {
+      min-height: 52px;
+      display: grid;
+      place-items: center;
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 6px 0 var(--coral-dark);
+      font-size: clamp(16px, 4vw, 24px);
+      font-weight: 900;
+      letter-spacing: 0;
+      text-shadow: 3px 3px 0 var(--coral-dark);
+    }
+
+    .stage:active ~ .hint { transform: translateY(3px); box-shadow: 0 3px 0 var(--coral-dark); }
+
+    @keyframes hop {
+      0% { transform: translateY(0) scale(1,1); }
+      16% { transform: translateY(10px) scale(1.06,.94); }
+      48% { transform: translateY(-86px) scale(.97,1.04); }
+      76% { transform: translateY(0) scale(1.04,.97); }
+      100% { transform: translateY(0) scale(1,1); }
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0; transform: rotate(45deg) scale(0); }
+      20% { opacity: 1; transform: rotate(45deg) scale(1.1); }
+      100% { opacity: 0; transform: rotate(45deg) scale(1.7) translateY(-18px); }
+    }
+
+    @media (max-width: 520px) {
+      body { overflow: auto; }
+      .app { width: 100vw; min-height: 100vh; border-width: 0; border-radius: 0; box-shadow: none; }
+      .topbar { min-height: 62px; }
+      .counter { min-width: 154px; }
+      .tag { display: none; }
+      .stage { min-height: 420px; }
+      .sprite-frame { width: min(78vw, 290px); height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="Pixel jump clicker with image assets">
+    <section class="topbar" aria-label="Counter">
+      <div class="counter" id="counter">Clicks: 000</div>
+      <div class="tools">
+        <div class="tag">PNG ASSET</div>
+        <button class="reset" id="reset" type="button" aria-label="Reset counter" title="Reset">↺</button>
+      </div>
+    </section>
+
+    <section class="stage" id="stage" role="button" tabindex="0" aria-label="Click to make the pixel girl jump">
+      <div class="platform" aria-hidden="true"></div>
+      <div class="sprite-frame" id="spriteFrame">
+        <img class="girl-sprite" id="girlSprite" src="assets/girl-idle.png" alt="Pixel-art girl">
+      </div>
+    </section>
+
+    <div class="bubble" id="bubble">今天的工作：被你按一下。</div>
+    <div class="hint">CLICK / TAP</div>
+  </main>
+
+  <script>
+    const counter = document.querySelector("#counter");
+    const stage = document.querySelector("#stage");
+    const spriteFrame = document.querySelector("#spriteFrame");
+    const girlSprite = document.querySelector("#girlSprite");
+    const reset = document.querySelector("#reset");
+    const bubble = document.querySelector("#bubble");
+
+    const idleSrc = "assets/girl-idle.png";
+    const jumpSrc = "assets/girl-jump.png";
+    const lines = [
+      "今天的工作：被你按一下。",
+      "跳了，但人生沒有前進。",
+      "這個程式毫無用途，很完美。",
+      "再一下，數字會變大。",
+      "我正在進行重要的原地運動。",
+      "點擊經濟，正式啟動。",
+      "你的手指很有生產力。",
+      "目前成果：可愛 +1。",
+      "我沒有目的，但我有動畫。",
+      "這一下，宇宙毫無變化。",
+      "請放心，數字真的變大了。",
+      "小型快樂，精準投放。"
+    ];
+
+    const preloadJump = new Image();
+    preloadJump.src = jumpSrc;
+
+    let clicks = Number(localStorage.getItem("pixelJumpAssetClicks") || 0);
+    let sparkleIndex = 0;
+    let jumpTimer = null;
+
+    function renderCounter() {
+      counter.textContent = "Clicks: " + String(clicks).padStart(3, "0");
+    }
+
+    function makeSparkle() {
+      const spark = document.createElement("span");
+      const side = sparkleIndex % 2 === 0 ? 24 : 72;
+      spark.className = "spark pop";
+      spark.style.left = (side + Math.random() * 8) + "%";
+      spark.style.top = (24 + Math.random() * 22) + "%";
+      stage.appendChild(spark);
+      sparkleIndex += 1;
+      window.setTimeout(() => spark.remove(), 620);
+    }
+
+    function jump() {
+      clicks += 1;
+      localStorage.setItem("pixelJumpAssetClicks", String(clicks));
+      renderCounter();
+      bubble.textContent = lines[clicks % lines.length];
+
+      window.clearTimeout(jumpTimer);
+      girlSprite.src = jumpSrc;
+      spriteFrame.classList.remove("jump");
+      void spriteFrame.offsetWidth;
+      spriteFrame.classList.add("jump");
+      makeSparkle();
+
+      jumpTimer = window.setTimeout(() => {
+        girlSprite.src = idleSrc;
+      }, 360);
+    }
+
+    stage.addEventListener("click", jump);
+    stage.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        jump();
+      }
+    });
+
+    reset.addEventListener("click", (event) => {
+      event.stopPropagation();
+      clicks = 0;
+      localStorage.setItem("pixelJumpAssetClicks", "0");
+      girlSprite.src = idleSrc;
+      renderCounter();
+      bubble.textContent = "重新開始，毫無負擔。";
+    });
+
+    renderCounter();
+  </script>
+</body>
+</html>
